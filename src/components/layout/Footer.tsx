@@ -48,7 +48,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
         <div className="kui:container kui:mx-auto kui:px-6 kui:max-w-[1400px]">
           <div className="kui:flex kui:flex-col kui:md:flex-row kui:items-center kui:justify-between kui:gap-6 kui:md:gap-4 kui:text-muted-foreground">
             {/* Social Icons */}
-            <div className="kui:flex kui:items-center kui:gap-6 kui:order-1 kui:md:order-2">
+            <div className="kui:flex kui:items-center kui:gap-6 kui:order-1">
               {socials?.map((social) => {
                 const IconComp = social.icon;
                 return (
@@ -67,7 +67,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
             </div>
 
             {/* Navigation Links */}
-            <ul className="kui:flex kui:flex-wrap kui:justify-center kui:items-center kui:gap-6 kui:md:gap-10 kui:order-2 kui:md:order-1 kui:font-medium kui:tracking-widest kui:text-foreground">
+            <ul className="kui:flex kui:flex-wrap kui:justify-center kui:items-center kui:gap-6 kui:md:gap-10 kui:order-2 kui:font-medium kui:tracking-widest kui:text-foreground">
               {links?.map((link) => {
                 const isExternal =
                   link.isExternal === true ||
@@ -113,7 +113,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
             </ul>
 
             {/* Copyright */}
-            <div className="kui:order-3 kui:md:order-3 kui:font-medium kui:tracking-widest kui:whitespace-nowrap">
+            <div className="kui:order-3 kui:font-medium kui:tracking-widest kui:whitespace-nowrap">
               <a
                 href="https://keslertechnologies.com"
                 target="_blank"
