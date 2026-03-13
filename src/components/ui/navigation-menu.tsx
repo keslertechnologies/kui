@@ -12,7 +12,7 @@ const NavigationMenu = React.forwardRef<
   <NavigationMenuPrimitive.Root
     ref={ref}
     className={cn(
-      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      "keslers-ui keslersui:relative keslersui:z-10 keslersui:flex keslersui:max-w-max keslersui:flex-1 keslersui:items-center keslersui:justify-center",
       className,
     )}
     {...props}
@@ -30,7 +30,7 @@ const NavigationMenuList = React.forwardRef<
   <NavigationMenuPrimitive.List
     ref={ref}
     className={cn(
-      "group flex flex-1 list-none items-center justify-center space-x-1",
+      "keslersui:group keslersui:flex keslersui:flex-1 keslersui:list-none keslersui:items-center keslersui:justify-center keslersui:space-x-1",
       className,
     )}
     {...props}
@@ -41,7 +41,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
 const NavigationMenuItem = NavigationMenuPrimitive.Item;
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50 data-[state=open]:hover:bg-accent data-[state=open]:focus:bg-accent",
+  "keslersui:group keslersui:inline-flex keslersui:h-9 keslersui:w-max keslersui:items-center keslersui:justify-center keslersui:rounded-md keslersui:bg-background keslersui:px-4 keslersui:py-2 keslersui:text-sm keslersui:font-medium keslersui:transition-colors keslersui:hover:bg-accent keslersui:hover:text-accent-foreground keslersui:focus:bg-accent keslersui:focus:text-accent-foreground keslersui:focus:outline-none keslersui:disabled:pointer-events-none keslersui:disabled:opacity-50 data-[state=open]:keslersui:text-accent-foreground data-[state=open]:keslersui:bg-accent/50 data-[state=open]:keslersui:hover:bg-accent data-[state=open]:keslersui:focus:bg-accent",
 );
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -50,12 +50,12 @@ const NavigationMenuTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <NavigationMenuPrimitive.Trigger
     ref={ref}
-    className={cn(navigationMenuTriggerStyle(), "group", className)}
+    className={cn(navigationMenuTriggerStyle(), "keslersui:group", className)}
     {...props}
   >
     {children}{" "}
     <ChevronDown
-      className="relative top-[1px] ml-1 h-3 w-3 transition duration-300 group-data-[state=open]:rotate-180"
+      className="keslersui:relative keslersui:top-[1px] keslersui:ml-1 keslersui:h-3 keslersui:w-3 keslersui:transition keslersui:duration-300 group-data-[state=open]:keslersui:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
@@ -69,7 +69,7 @@ const NavigationMenuContent = React.forwardRef<
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto ",
+      "keslersui:left-0 keslersui:top-0 keslersui:w-full data-[motion^=from-]:keslersui:animate-in data-[motion^=to-]:keslersui:animate-out data-[motion^=from-]:keslersui:fade-in data-[motion^=to-]:keslersui:fade-out data-[motion=from-end]:keslersui:slide-in-from-right-52 data-[motion=from-start]:keslersui:slide-in-from-left-52 data-[motion=to-end]:keslersui:slide-out-to-right-52 data-[motion=to-start]:keslersui:slide-out-to-left-52 md:keslersui:absolute md:keslersui:w-auto",
       className,
     )}
     {...props}
@@ -83,10 +83,14 @@ const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("absolute left-0 top-full flex justify-center")}>
+  <div
+    className={cn(
+      "keslers-ui keslersui:absolute keslersui:left-0 keslersui:top-full keslersui:flex keslersui:justify-center",
+    )}
+  >
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "keslersui:origin-top-center keslersui:relative keslersui:mt-1.5 keslersui:h-[var(--radix-navigation-menu-viewport-height)] keslersui:w-full keslersui:overflow-hidden keslersui:rounded-md keslersui:border keslersui:bg-popover keslersui:text-popover-foreground keslersui:shadow data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out data-[state=closed]:keslersui:zoom-out-95 data-[state=open]:keslersui:zoom-in-90 md:keslersui:w-[var(--radix-navigation-menu-viewport-width)]",
         className,
       )}
       ref={ref}
@@ -104,12 +108,12 @@ const NavigationMenuIndicator = React.forwardRef<
   <NavigationMenuPrimitive.Indicator
     ref={ref}
     className={cn(
-      "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in",
+      "keslersui:top-full keslersui:z-[1] keslersui:flex keslersui:h-1.5 keslersui:items-end keslersui:justify-center keslersui:overflow-hidden data-[state=visible]:keslersui:animate-in data-[state=hidden]:keslersui:animate-out data-[state=hidden]:keslersui:fade-out data-[state=visible]:keslersui:fade-in",
       className,
     )}
     {...props}
   >
-    <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" />
+    <div className="keslersui:relative keslersui:top-[60%] keslersui:h-2 keslersui:w-2 keslersui:rotate-45 keslersui:rounded-tl-sm keslersui:bg-border keslersui:shadow-md" />
   </NavigationMenuPrimitive.Indicator>
 ));
 NavigationMenuIndicator.displayName =

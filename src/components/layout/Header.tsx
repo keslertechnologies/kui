@@ -36,18 +36,18 @@ export function Header({ navItems = [], Link: LocalLink }: HeaderProps) {
   const NavLinks = ({ mobile = false }: { mobile?: boolean }) => {
     const linkClass = mobile
       ? cn(
-          "w-full text-left justify-start", // Ensures content starts from left edge
-          "text-3xl md:text-4xl",
-          "font-ddin font-medium tracking-wider",
-          "text-foreground hover:text-primary",
-          "transition-colors duration-300",
-          "py-4 px-4 rounded-lg",
-          "hover:bg-muted/30",
-          "focus:outline-none focus:ring-2 focus:ring-ring",
+          "keslersui:w-full keslersui:text-left keslersui:justify-start", // Ensures content starts from left edge
+          "keslersui:text-3xl md:keslersui:text-4xl",
+          "keslersui:font-ddin keslersui:font-medium keslersui:tracking-wider",
+          "keslersui:text-foreground keslersui:hover:keslersui:text-primary",
+          "keslersui:transition-colors keslersui:duration-300",
+          "keslersui:py-4 keslersui:px-4 keslersui:rounded-lg",
+          "keslersui:hover:keslersui:bg-muted/30",
+          "keslersui:focus:keslersui:outline-none keslersui:focus:keslersui:ring-2 keslersui:focus:keslersui:ring-ring",
         )
       : cn(
           navigationMenuTriggerStyle(),
-          "data-[active]:bg-muted/50 data-[active]:text-foreground",
+          "data-[active]:keslersui:bg-muted/50 data-[active]:keslersui:text-foreground",
         );
 
     const items = navItems.map((item) => {
@@ -61,10 +61,14 @@ export function Header({ navItems = [], Link: LocalLink }: HeaderProps) {
         );
       }
 
-      const content = <span className="font-ddin text-1xl">{item.label}</span>;
+      const content = (
+        <span className="keslersui:font-ddin keslersui:text-1xl">
+          {item.label}
+        </span>
+      );
 
       return (
-        <NavigationMenuItem key={item.href} className="w-full">
+        <NavigationMenuItem key={item.href} className="keslersui:w-full">
           {" "}
           {/* Full width per item */}
           {isHash || item.isScrollTarget ? (
@@ -92,8 +96,8 @@ export function Header({ navItems = [], Link: LocalLink }: HeaderProps) {
     // Mobile needs its own NavigationMenu wrapper to provide context for Radix primitives
     if (mobile) {
       return (
-        <NavigationMenu orientation="vertical" className="w-full">
-          <NavigationMenuList className="flex flex-col items-stretch gap-12 md:gap-16 w-full">
+        <NavigationMenu orientation="vertical" className="keslersui:w-full">
+          <NavigationMenuList className="keslersui:flex keslersui:flex-col keslersui:items-stretch keslersui:gap-12 md:keslersui:gap-16 keslersui:w-full">
             {" "}
             {/* stretch + full width */}
             {items}
@@ -109,27 +113,27 @@ export function Header({ navItems = [], Link: LocalLink }: HeaderProps) {
   return (
     <header
       className={
-        "sticky top-0 z-[60] w-full border-b border-border/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+        "keslers-ui keslersui:sticky keslersui:top-0 keslersui:z-[60] keslersui:w-full keslersui:border-b keslersui:border-border/20 keslersui:bg-background/95 keslersui:backdrop-blur supports-[backdrop-filter]:keslersui:bg-background/60"
       }
     >
-      <div className="container flex h-16 items-center justify-between px-4 md:px-6">
+      <div className="keslersui:container keslersui:flex keslersui:h-16 keslersui:items-center keslersui:justify-between keslersui:px-4 md:keslersui:px-6">
         {/* Logo / Brand */}
         <div
-          className="flex items-center gap-1 cursor-pointer group"
+          className="keslersui:flex keslersui:items-center keslersui:gap-1 keslersui:cursor-pointer keslersui:group"
           onClick={() => {
             scrollToSection("hero");
             setOpen(false);
           }}
         >
-          <h1 className="font-ddin text-1xl md:text-2xl tracking-tight">
+          <h1 className="keslersui:font-ddin keslersui:text-1xl md:keslersui:text-2xl keslersui:font-bold keslersui:tracking-tight">
             KESLER TECHNOLOGIES
           </h1>
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="keslersui:hidden md:keslersui:flex keslersui:items-center keslersui:gap-6">
           <NavigationMenu>
-            <NavigationMenuList className="gap-2 md:gap-6">
+            <NavigationMenuList className="keslersui:gap-2 md:keslersui:gap-6">
               <NavLinks />
             </NavigationMenuList>
           </NavigationMenu>
@@ -137,19 +141,23 @@ export function Header({ navItems = [], Link: LocalLink }: HeaderProps) {
 
         {/* Mobile Menu */}
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild className="md:hidden">
+          <SheetTrigger asChild className="md:keslersui:hidden">
             <Button variant="ghost" size="icon" aria-label="Toggle menu">
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {open ? (
+                <X className="keslersui:h-6 keslersui:w-6" />
+              ) : (
+                <Menu className="keslersui:h-6 keslersui:w-6" />
+              )}
             </Button>
           </SheetTrigger>
 
           <SheetContent
             side="right"
-            className="w-full sm:w-100 border-l border-border/30 mt-16 p-0 h-[calc(100vh-4rem)]" // ← caps height to viewport minus offset
+            className="keslersui:w-full sm:keslersui:w-100 keslersui:border-l keslersui:border-border/30 keslersui:mt-16 keslersui:p-0 keslersui:h-[calc(100vh-4rem)]" // ← caps height to viewport minus offset
           >
-            <div className="flex h-full flex-col bg-background">
-              <div className="flex-1 overflow-y-auto px-8 py-12">
-                <nav className="flex flex-col gap-12 md:gap-16">
+            <div className="keslersui:flex keslersui:h-full keslersui:flex-col keslersui:bg-background">
+              <div className="keslersui:flex-1 keslersui:overflow-y-auto keslersui:px-8 keslersui:py-12">
+                <nav className="keslersui:flex keslersui:flex-col keslersui:gap-12 md:keslersui:gap-16">
                   <NavLinks mobile />
                 </nav>
               </div>

@@ -40,34 +40,34 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
       <footer
         ref={ref}
         className={cn(
-          "bg-background pt-12 pb-8 w-full font-ddin uppercase text-[10px] sm:text-xs",
+          "keslers-ui keslersui:bg-background keslersui:pt-12 keslersui:pb-8 keslersui:w-full keslersui:font-ddin keslersui:uppercase keslersui:text-[10px] sm:keslersui:text-xs",
           className,
         )}
         {...props}
       >
-        <div className="container mx-auto px-6 max-w-[1400px]">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 text-muted-foreground">
+        <div className="keslersui:container keslersui:mx-auto keslersui:px-6 keslersui:max-w-[1400px]">
+          <div className="keslersui:flex keslersui:flex-col md:keslersui:flex-row keslersui:items-center keslersui:justify-between keslersui:gap-6 md:keslersui:gap-4 keslersui:text-muted-foreground">
             {/* Social Icons */}
-            <div className="flex items-center gap-6 order-3 md:order-1">
+            <div className="keslersui:flex keslersui:items-center keslersui:gap-6 keslersui:order-3 md:keslersui:order-1">
               {socials?.map((social) => {
                 const IconComp = social.icon;
                 return (
                   <a
                     key={social.href}
                     href={social.href}
-                    className="hover:text-foreground transition-colors"
+                    className="keslersui:hover:keslersui:text-foreground keslersui:transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label ?? "Social link"}
                   >
-                    <IconComp className="w-4 h-4" />
+                    <IconComp className="keslersui:w-4 keslersui:h-4" />
                   </a>
                 );
               })}
             </div>
 
             {/* Navigation Links */}
-            <ul className="flex flex-wrap justify-center items-center gap-6 md:gap-10 order-1 md:order-2 font-medium tracking-widest text-foreground">
+            <ul className="keslersui:flex keslersui:flex-wrap keslersui:justify-center keslersui:items-center keslersui:gap-6 md:keslersui:gap-10 keslersui:order-1 md:keslersui:order-2 keslersui:font-medium keslersui:tracking-widest keslersui:text-foreground">
               {links?.map((link) => {
                 const isExternal =
                   link.isExternal === true ||
@@ -81,14 +81,14 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
                   isExternal && !link.href.startsWith("#");
 
                 const commonClasses =
-                  "inline-flex items-center gap-1.5 hover:text-muted-foreground transition-colors";
+                  "keslersui:inline-flex keslersui:items-center keslersui:gap-1.5 keslersui:hover:keslersui:text-muted-foreground keslersui:transition-colors";
 
                 const content = (
                   <>
                     <span>{link.label}</span>
                     {shouldOpenInNewTab && (
                       <ExternalLink
-                        className="inline-block h-3.5 w-3.5 text-muted-foreground/60"
+                        className="keslersui:inline-block keslersui:h-3.5 keslersui:w-3.5 keslersui:text-muted-foreground/60"
                         aria-hidden="true" // ← hides from screen readers (icon is purely decorative)
                       />
                     )}
@@ -113,12 +113,12 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
             </ul>
 
             {/* Copyright */}
-            <div className="order-2 md:order-3 font-medium tracking-widest whitespace-nowrap">
+            <div className="keslersui:order-2 md:keslersui:order-3 keslersui:font-medium keslersui:tracking-widest keslersui:whitespace-nowrap">
               <a
                 href="https://keslertechnologies.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-visible:underline outline-none"
+                className="keslersui:focus-visible:keslersui:underline keslersui:outline-none"
               >
                 © {new Date().getFullYear()} KESLER TECHNOLOGIES
               </a>

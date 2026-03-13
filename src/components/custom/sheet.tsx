@@ -20,7 +20,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "keslers-ui keslersui:fixed keslersui:inset-0 keslersui:z-50 data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out data-[state=closed]:keslersui:fade-out-0 data-[state=open]:keslersui:fade-in-0",
       className,
     )}
     {...props}
@@ -30,16 +30,16 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500 data-[state=open]:animate-in data-[state=closed]:animate-out",
+  "keslersui:fixed keslersui:z-50 keslersui:gap-4 keslersui:shadow-lg keslersui:transition keslersui:ease-in-out data-[state=closed]:keslersui:duration-300 data-[state=open]:keslersui:duration-500 data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out",
   {
     variants: {
       side: {
-        top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
+        top: "keslersui:inset-x-0 keslersui:top-0 keslersui:border-b data-[state=closed]:keslersui:slide-out-to-top data-[state=open]:keslersui:slide-in-from-top",
         bottom:
-          "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
-        left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
+          "keslersui:inset-x-0 keslersui:bottom-0 keslersui:border-t data-[state=closed]:keslersui:slide-out-to-bottom data-[state=open]:keslersui:slide-in-from-bottom",
+        left: "keslersui:inset-y-0 keslersui:left-0 keslersui:h-full keslersui:w-3/4 keslersui:border-r data-[state=closed]:keslersui:slide-out-to-left data-[state=open]:keslersui:slide-in-from-left sm:keslersui:max-w-sm",
         right:
-          "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
+          "keslersui:inset-y-0 keslersui:right-0 keslersui:h-full keslersui:w-3/4 keslersui:border-l data-[state=closed]:keslersui:slide-out-to-right data-[state=open]:keslersui:slide-in-from-right sm:keslersui:max-w-sm",
       },
     },
     defaultVariants: {
@@ -61,7 +61,7 @@ const SheetContent = React.forwardRef<
     <SheetOverlay />
     <SheetPrimitive.Content
       ref={ref}
-      className={cn(sheetVariants({ side }), className)}
+      className={cn("keslers-ui", sheetVariants({ side }), className)}
       {...props}
     >
       {children}
@@ -76,7 +76,7 @@ const SheetHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-2 text-center sm:text-left",
+      "keslersui:flex keslersui:flex-col keslersui:space-y-2 keslersui:text-center sm:keslersui:text-left",
       className,
     )}
     {...props}
@@ -90,7 +90,7 @@ const SheetFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      "keslersui:flex keslersui:flex-col-reverse sm:keslersui:flex-row sm:keslersui:justify-end sm:keslersui:space-x-2",
       className,
     )}
     {...props}
@@ -104,7 +104,10 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-semibold text-foreground", className)}
+    className={cn(
+      "keslersui:text-lg keslersui:font-semibold keslersui:text-foreground",
+      className,
+    )}
     {...props}
   />
 ));
@@ -116,7 +119,10 @@ const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn(
+      "keslersui:text-sm keslersui:text-muted-foreground",
+      className,
+    )}
     {...props}
   />
 ));

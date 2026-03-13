@@ -1,6 +1,5 @@
-/* client/src/index.css */
-
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss" prefix(keslersui);
 
 /* Load D-DIN */
 @font-face {
@@ -13,16 +12,11 @@
 
 @theme {
   --font-ddin: "D-DIN", sans-serif;
-  /* or if you want to override default sans: */
-  /* --font-sans: "D-DIN", ui-sans-serif, system-ui, sans-serif, ...; */
 }
 
 @plugin "tailwindcss-animate";
 
-/* Optional: Custom dark variant if you ever need dark: utilities later (not required for dark-only) */
-/* @custom-variant dark (&:where(.dark, .dark *)); */
-
-/* Map shadcn variables to your dark palette using @theme inline */
+/* Map shadcn variables using @theme inline */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -65,56 +59,29 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Define ALL variables directly on :root (dark values only) */
-/* Wrap in hsl() or oklch() as needed for Tailwind v4 compatibility */
+/* Define variables on :root */
 :root {
   --radius: 0.625rem;
-
   --steel: oklch(85.142% 0.0001 271.152);
-  /* muted cool silver-gray */
-
-  /* Deep neutral black-gray (sleek base) */
   --background: oklch(0.08 0.01 0);
-  /* almost pure black, tiny chroma for depth */
-
-  /* Main text / icons: bright silver-white for readability */
   --foreground: oklch(0.96 0.015 260);
-  /* soft silver-white, slight cool bias for "metal" feel */
-
-  /* Cards/popovers: slightly lifted dark gray (avoids flat black) */
   --card: oklch(0.14 0.015 260);
   --card-foreground: oklch(0.96 0.015 260);
-
   --popover: oklch(0.14 0.015 260);
   --popover-foreground: oklch(0.96 0.015 260);
-
-  /* Primary accent: restrained metallic silver/chrome (not neon) */
   --primary: oklch(0.78 0.04 260);
-  /* muted cool silver-gray */
   --primary-foreground: oklch(0.12 0.01 0);
-  /* near-black for contrast on silver */
-
-  /* Secondary/muted: darker grays for hierarchy */
   --secondary: oklch(0.18 0.015 260);
   --secondary-foreground: oklch(0.96 0.015 260);
-
   --muted: oklch(0.2 0.012 260);
   --muted-foreground: oklch(0.7 0.03 260);
-
   --accent: oklch(0.22 0.015 260);
   --accent-foreground: oklch(0.96 0.015 260);
-
-  /* Destructive: keep red-orange but muted for industrial feel */
   --destructive: oklch(0.6 0.18 30);
   --destructive-foreground: oklch(0.98 0.01 0);
-
-  /* Borders/inputs: subtle silver-gray lines */
   --border: oklch(0.3 0.02 260 / 0.4);
   --input: oklch(0.3 0.02 260 / 0.5);
   --ring: oklch(0.78 0.04 260 / 0.6);
-  /* faint silver ring on focus */
-
-  /* Sidebar (if you use one later) */
   --sidebar: oklch(0.12 0.01 260);
   --sidebar-foreground: oklch(0.96 0.015 260);
   --sidebar-primary: oklch(0.78 0.04 260);
@@ -123,8 +90,6 @@
   --sidebar-accent-foreground: oklch(0.96 0.015 260);
   --sidebar-border: oklch(0.3 0.02 260 / 0.4);
   --sidebar-ring: oklch(0.78 0.04 260 / 0.6);
-
-  /* Charts (if needed later) – muted metallics */
   --chart-1: oklch(0.78 0.04 260);
   --chart-2: oklch(0.7 0.03 200);
   --chart-3: oklch(0.65 0.025 240);
@@ -132,23 +97,23 @@
   --chart-5: oklch(0.75 0.03 220);
 }
 
-/* Optional: Force dark scrollbars and remove any light artifacts */
-@layer base {
-  html {
-    color-scheme: dark;
-  }
-
-  * {
-    scrollbar-color: #333 #111;
-    /* dark thumb/track */
-  }
+/* Scoped Resets and Base Styles */
+.keslers-ui {
+  color-scheme: dark;
+  font-family: var(--font-ddin), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Then apply where wanted, e.g. headings */
-h1,
-h2 {
+.keslers-ui * {
+  scrollbar-color: #333 #111;
+  border-color: var(--border);
+}
+
+/* Heading styles moved to scoped classes if needed, 
+   but ideally applied via utilities in components directly. */
+.keslers-ui h1,
+.keslers-ui h2 {
   font-weight: bold;
-  /* optional: letter-spacing, oblique for more PS3 energy */
   letter-spacing: 0.05em;
-  /* if variant exists */
 }
