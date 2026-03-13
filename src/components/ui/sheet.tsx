@@ -19,7 +19,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      "keslers-ui keslersui:fixed keslersui:inset-0 keslersui:z-50 keslersui:bg-black/80 data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out data-[state=closed]:keslersui:fade-out-0 data-[state=open]:keslersui:fade-in-0",
+      "keslers-ui keslersui:fixed keslersui:inset-0 keslersui:z-50 keslersui:bg-black/80 keslersui:data-[state=open]:animate-in keslersui:data-[state=closed]:animate-out keslersui:data-[state=closed]:fade-out-0 keslersui:data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -29,16 +29,16 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  "keslersui:fixed keslersui:z-50 keslersui:gap-4 keslersui:bg-background keslersui:p-6 keslersui:shadow-lg keslersui:transition keslersui:ease-in-out data-[state=closed]:keslersui:duration-300 data-[state=open]:keslersui:duration-500 data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out",
+  "keslersui:fixed keslersui:z-50 keslersui:gap-4 keslersui:bg-background keslersui:p-6 keslersui:shadow-lg keslersui:transition keslersui:ease-in-out keslersui:data-[state=closed]:duration-300 keslersui:data-[state=open]:duration-500 keslersui:data-[state=open]:animate-in keslersui:data-[state=closed]:animate-out",
   {
     variants: {
       side: {
-        top: "keslersui:inset-x-0 keslersui:top-0 keslersui:border-b data-[state=closed]:keslersui:slide-out-to-top data-[state=open]:keslersui:slide-in-from-top",
+        top: "keslersui:inset-x-0 keslersui:top-0 keslersui:border-b keslersui:data-[state=closed]:slide-out-to-top keslersui:data-[state=open]:slide-in-from-top",
         bottom:
-          "keslersui:inset-x-0 keslersui:bottom-0 keslersui:border-t data-[state=closed]:keslersui:slide-out-to-bottom data-[state=open]:keslersui:slide-in-from-bottom",
-        left: "keslersui:inset-y-0 keslersui:left-0 keslersui:h-full keslersui:w-3/4 keslersui:border-r data-[state=closed]:keslersui:slide-out-to-left data-[state=open]:keslersui:slide-in-from-left sm:keslersui:max-w-sm",
+          "keslersui:inset-x-0 keslersui:bottom-0 keslersui:border-t keslersui:data-[state=closed]:slide-out-to-bottom keslersui:data-[state=open]:slide-in-from-bottom",
+        left: "keslersui:inset-y-0 keslersui:left-0 keslersui:h-full keslersui:w-3/4 keslersui:border-r keslersui:data-[state=closed]:slide-out-to-left keslersui:data-[state=open]:slide-in-from-left keslersui:sm:max-w-sm",
         right:
-          "keslersui:inset-y-0 keslersui:right-0 keslersui:h-full keslersui:w-3/4 keslersui:border-l data-[state=closed]:keslersui:slide-out-to-right data-[state=open]:keslersui:slide-in-from-right sm:keslersui:max-w-sm",
+          "keslersui:inset-y-0 keslersui:right-0 keslersui:h-full keslersui:w-3/4 keslersui:border-l keslersui:data-[state=closed]:slide-out-to-right keslersui:data-[state=open]:slide-in-from-right keslersui:sm:max-w-sm",
       },
     },
     defaultVariants: {

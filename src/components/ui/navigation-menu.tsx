@@ -69,7 +69,7 @@ const NavigationMenuContent = React.forwardRef<
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "keslersui:left-0 keslersui:top-0 keslersui:w-full data-[motion^=from-]:keslersui:animate-in data-[motion^=to-]:keslersui:animate-out data-[motion^=from-]:keslersui:fade-in data-[motion^=to-]:keslersui:fade-out data-[motion=from-end]:keslersui:slide-in-from-right-52 data-[motion=from-start]:keslersui:slide-in-from-left-52 data-[motion=to-end]:keslersui:slide-out-to-right-52 data-[motion=to-start]:keslersui:slide-out-to-left-52 keslersui:md:absolute keslersui:md:w-auto",
+      "keslersui:left-0 keslersui:top-0 keslersui:w-full keslersui:data-[motion^=from-]:animate-in keslersui:data-[motion^=to-]:animate-out keslersui:data-[motion^=from-]:fade-in keslersui:data-[motion^=to-]:fade-out keslersui:data-[motion=from-end]:slide-in-from-right-52 keslersui:data-[motion=from-start]:slide-in-from-left-52 keslersui:data-[motion=to-end]:slide-out-to-right-52 keslersui:data-[motion=to-start]:slide-out-to-left-52 keslersui:md:absolute keslersui:md:w-auto",
       className,
     )}
     {...props}
@@ -90,7 +90,7 @@ const NavigationMenuViewport = React.forwardRef<
   >
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "keslersui:origin-top-center keslersui:relative keslersui:mt-1.5 keslersui:h-[var(--radix-navigation-menu-viewport-height)] keslersui:w-full keslersui:overflow-hidden keslersui:rounded-md keslersui:border keslersui:bg-popover keslersui:text-popover-foreground keslersui:shadow data-[state=open]:keslersui:animate-in data-[state=closed]:keslersui:animate-out data-[state=closed]:keslersui:zoom-out-95 data-[state=open]:keslersui:zoom-in-90 keslersui:md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "keslersui:origin-top-center keslersui:relative keslersui:mt-1.5 keslersui:h-[var(--radix-navigation-menu-viewport-height)] keslersui:w-full keslersui:overflow-hidden keslersui:rounded-md keslersui:border keslersui:bg-popover keslersui:text-popover-foreground keslersui:shadow keslersui:data-[state=open]:animate-in keslersui:data-[state=closed]:animate-out keslersui:data-[state=closed]:zoom-out-95 keslersui:data-[state=open]:zoom-in-90 keslersui:md:w-[var(--radix-navigation-menu-viewport-width)]",
         className,
       )}
       ref={ref}
@@ -108,7 +108,7 @@ const NavigationMenuIndicator = React.forwardRef<
   <NavigationMenuPrimitive.Indicator
     ref={ref}
     className={cn(
-      "keslersui:top-full keslersui:z-[1] keslersui:flex keslersui:h-1.5 keslersui:items-end keslersui:justify-center keslersui:overflow-hidden data-[state=visible]:keslersui:animate-in data-[state=hidden]:keslersui:animate-out data-[state=hidden]:keslersui:fade-out data-[state=visible]:keslersui:fade-in",
+      "keslersui:top-full keslersui:z-[1] keslersui:flex keslersui:h-1.5 keslersui:items-end keslersui:justify-center keslersui:overflow-hidden keslersui:data-[state=visible]:animate-in keslersui:data-[state=hidden]:animate-out keslersui:data-[state=hidden]:fade-out keslersui:data-[state=visible]:fade-in",
       className,
     )}
     {...props}
