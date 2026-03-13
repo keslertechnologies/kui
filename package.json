@@ -1,17 +1,17 @@
 {
   "name": "@keslers/ui",
-  "version": "0.1.5",
+  "version": "0.1.9",
   "description": "Kesler Technologies UI Component Library",
   "type": "module",
   "private": false,
-  "main": "./dist/keslers-ui.umd.cjs",
-  "module": "./dist/keslers-ui.js",
+  "main": "./dist/kui.umd.cjs",
+  "module": "./dist/kui.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/keslers-ui.js",
-      "require": "./dist/keslers-ui.umd.cjs"
+      "import": "./dist/kui.js",
+      "require": "./dist/kui.umd.cjs"
     }
   },
   "files": [

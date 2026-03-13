@@ -135,7 +135,7 @@ const Carousel = React.forwardRef<
         <div
           ref={ref}
           onKeyDownCapture={handleKeyDown}
-          className={cn("keslers-ui keslersui:relative", className)}
+          className={cn("kui kui:relative", className)}
           role="region"
           aria-roledescription="carousel"
           {...props}
@@ -155,14 +155,12 @@ const CarouselContent = React.forwardRef<
   const { carouselRef, orientation } = useCarousel();
 
   return (
-    <div ref={carouselRef} className="keslersui:overflow-hidden">
+    <div ref={carouselRef} className="kui:overflow-hidden">
       <div
         ref={ref}
         className={cn(
-          "keslersui:flex",
-          orientation === "horizontal"
-            ? "-keslersui:ml-4"
-            : "-keslersui:mt-4 keslersui:flex-col",
+          "kui:flex",
+          orientation === "horizontal" ? "-kui:ml-4" : "-kui:mt-4 kui:flex-col",
           className,
         )}
         {...props}
@@ -184,8 +182,8 @@ const CarouselItem = React.forwardRef<
       role="group"
       aria-roledescription="slide"
       className={cn(
-        "keslersui:min-w-0 keslersui:shrink-0 keslersui:grow-0 keslersui:basis-full",
-        orientation === "horizontal" ? "keslersui:pl-4" : "keslersui:pt-4",
+        "kui:min-w-0 kui:shrink-0 kui:grow-0 kui:basis-full",
+        orientation === "horizontal" ? "kui:pl-4" : "kui:pt-4",
         className,
       )}
       {...props}
@@ -206,18 +204,18 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "keslersui:absolute keslersui:h-8 keslersui:w-8 keslersui:rounded-full",
+        "kui:absolute kui:h-8 kui:w-8 kui:rounded-full",
         orientation === "horizontal"
-          ? "-keslersui:left-12 keslersui:top-1/2 -keslersui:translate-y-1/2"
-          : "-keslersui:top-12 keslersui:left-1/2 -keslersui:translate-x-1/2 keslersui:rotate-90",
+          ? "-kui:left-12 kui:top-1/2 -kui:translate-y-1/2"
+          : "-kui:top-12 kui:left-1/2 -kui:translate-x-1/2 kui:rotate-90",
         className,
       )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="keslersui:h-4 keslersui:w-4" />
-      <span className="keslersui:sr-only">Previous slide</span>
+      <ArrowLeft className="kui:h-4 kui:w-4" />
+      <span className="kui:sr-only">Previous slide</span>
     </Button>
   );
 });
@@ -235,18 +233,18 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "keslersui:absolute keslersui:h-8 keslersui:w-8 keslersui:rounded-full",
+        "kui:absolute kui:h-8 kui:w-8 kui:rounded-full",
         orientation === "horizontal"
-          ? "-keslersui:right-12 keslersui:top-1/2 -keslersui:translate-y-1/2"
-          : "-keslersui:bottom-12 keslersui:left-1/2 -keslersui:translate-x-1/2 keslersui:rotate-90",
+          ? "-kui:right-12 kui:top-1/2 -kui:translate-y-1/2"
+          : "-kui:bottom-12 kui:left-1/2 -kui:translate-x-1/2 kui:rotate-90",
         className,
       )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="keslersui:h-4 keslersui:w-4" />
-      <span className="keslersui:sr-only">Next slide</span>
+      <ArrowRight className="kui:h-4 kui:w-4" />
+      <span className="kui:sr-only">Next slide</span>
     </Button>
   );
 });

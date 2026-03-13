@@ -45,7 +45,7 @@ export default defineConfig({
       // Global name (for UMD builds — mostly for legacy compat)
       name: "KeslersUI",
       // Output file names (no version/hash by default)
-      fileName: "keslers-ui",
+      fileName: "kui",
       // Output both ESM (modern) + UMD (broader compat)
       formats: ["es", "umd"],
     },

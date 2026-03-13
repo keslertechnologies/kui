@@ -2,12 +2,15 @@
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // prefix: "kui:",           // you already have this
+  prefix: "kui-",
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       // Add retro customizations here later (colors, fonts, etc.)
     },
   },
-  plugins: [],
-  prefix: "keslers-ui-",
+  corePlugins: {
+    preflight: false, // keep this (prevents library from injecting global resets)
+  },
 };

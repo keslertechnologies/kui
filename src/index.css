@@ -1,5 +1,5 @@
 @layer theme, base, components, utilities;
-@import "tailwindcss" prefix(keslersui);
+@import "tailwindcss" prefix(kui);
 
 /* Load D-DIN */
 @font-face {
@@ -98,7 +98,7 @@
 }
 
 /* Scoped Resets and Base Styles */
-.keslers-ui {
+.kui {
   color-scheme: dark;
   color: var(--foreground);
   font-family: var(--font-ddin), ui-sans-serif, system-ui, sans-serif;
@@ -106,15 +106,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.keslers-ui * {
+.kui * {
   scrollbar-color: #333 #111;
   border-color: var(--border);
 }
 
 /* Heading styles moved to scoped classes if needed, 
    but ideally applied via utilities in components directly. */
-.keslers-ui h1,
-.keslers-ui h2 {
+.kui h1,
+.kui h2 {
   font-weight: bold;
   letter-spacing: 0.05em;
 }
