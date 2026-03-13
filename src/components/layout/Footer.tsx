@@ -46,9 +46,9 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
         {...props}
       >
         <div className="keslersui:container keslersui:mx-auto keslersui:px-6 keslersui:max-w-[1400px]">
-          <div className="keslersui:flex keslersui:flex-col md:keslersui:flex-row keslersui:items-center keslersui:justify-between keslersui:gap-6 md:keslersui:gap-4 keslersui:text-muted-foreground">
+          <div className="keslersui:flex keslersui:flex-col keslersui:md:flex-row keslersui:items-center keslersui:justify-between keslersui:gap-6 keslersui:md:gap-4 keslersui:text-muted-foreground">
             {/* Social Icons */}
-            <div className="keslersui:flex keslersui:items-center keslersui:gap-6 keslersui:order-3 md:keslersui:order-1">
+            <div className="keslersui:flex keslersui:items-center keslersui:gap-6 keslersui:order-1 keslersui:md:order-2">
               {socials?.map((social) => {
                 const IconComp = social.icon;
                 return (
@@ -67,7 +67,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
             </div>
 
             {/* Navigation Links */}
-            <ul className="keslersui:flex keslersui:flex-wrap keslersui:justify-center keslersui:items-center keslersui:gap-6 md:keslersui:gap-10 keslersui:order-1 md:keslersui:order-2 keslersui:font-medium keslersui:tracking-widest keslersui:text-foreground">
+            <ul className="keslersui:flex keslersui:flex-wrap keslersui:justify-center keslersui:items-center keslersui:gap-6 keslersui:md:gap-10 keslersui:order-2 keslersui:md:order-1 keslersui:font-medium keslersui:tracking-widest keslersui:text-foreground">
               {links?.map((link) => {
                 const isExternal =
                   link.isExternal === true ||
@@ -113,7 +113,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
             </ul>
 
             {/* Copyright */}
-            <div className="keslersui:order-2 md:keslersui:order-3 keslersui:font-medium keslersui:tracking-widest keslersui:whitespace-nowrap">
+            <div className="keslersui:order-3 keslersui:md:order-3 keslersui:font-medium keslersui:tracking-widest keslersui:whitespace-nowrap">
               <a
                 href="https://keslertechnologies.com"
                 target="_blank"
