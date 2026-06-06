@@ -58,6 +58,79 @@ const wikiSections = [
 	},
 ];
 
+const nestedSections = [
+	{
+		title: "DEVELOPMENT",
+		links: [
+			{
+				label: "Frontend",
+				href: "#",
+				children: [
+					{
+						label: "React + TypeScript",
+						href: "#",
+						isActive: true,
+					},
+					{ label: "Component Library", href: "#" },
+					{
+						label: "Storybook",
+						href: "#",
+						children: [
+							{ label: "Setup Guide", href: "#" },
+							{ label: "Writing Stories", href: "#" },
+							{ label: "Addons", href: "#" },
+						],
+					},
+					{ label: "Tailwind Integration", href: "#" },
+				],
+			},
+			{
+				label: "Backend",
+				href: "#",
+				children: [
+					{ label: "API Design", href: "#" },
+					{ label: "Database Schema", href: "#" },
+					{
+						label: "Infrastructure",
+						href: "#",
+						children: [
+							{ label: "Docker", href: "#" },
+							{ label: "CI/CD Pipeline", href: "#" },
+							{ label: "Environment Variables", href: "#" },
+						],
+					},
+				],
+			},
+			{ label: "Testing", href: "#" },
+			{ label: "TypeScript Strict Mode", href: "#" },
+		],
+	},
+	{
+		title: "DESIGN SYSTEM",
+		links: [
+			{
+				label: "Foundations",
+				href: "#",
+				children: [
+					{ label: "Color Palette", href: "#" },
+					{ label: "Typography Scale", href: "#" },
+					{ label: "Spacing System", href: "#" },
+					{
+						label: "Tokens",
+						href: "#",
+						children: [
+							{ label: "Color Tokens", href: "#" },
+							{ label: "Animation Tokens", href: "#" },
+						],
+					},
+				],
+			},
+			{ label: "KUI Component Library", href: "#" },
+			{ label: "Accessibility Guidelines", href: "#" },
+		],
+	},
+];
+
 export const Default: Story = {
 	args: {
 		sections: wikiSections,
@@ -77,5 +150,21 @@ export const Minimal: Story = {
 			},
 		],
 		className: "kui:h-96 kui:w-64 kui:border kui:border-border",
+	},
+};
+
+export const Nested: Story = {
+	args: {
+		sections: nestedSections,
+		collapsible: false,
+		className: "kui:h-screen kui:w-72 kui:border-r kui:border-border",
+	},
+};
+
+export const Collapsible: Story = {
+	args: {
+		sections: nestedSections,
+		collapsible: true,
+		className: "kui:h-screen kui:w-72 kui:border-r kui:border-border",
 	},
 };

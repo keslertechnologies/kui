@@ -20,7 +20,7 @@ export function Layout({ header, sidebar, footer, children }: LayoutProps) {
 			<div className="kui:flex kui:flex-1 kui:overflow-hidden">
 				{/* Sidebar – scrolls only when YOU scroll it */}
 				{sidebar && (
-					<aside className="kui:w-72 kui:shrink-0 kui:overflow-y-auto kui:border-r kui:border-border kui:bg-background kui:h-full">
+					<aside className="kui:w-72 kui:shrink-0 kui:overflow-y-auto kui:border-r kui:border-border kui:bg-sidebar kui:h-full">
 						{sidebar}
 					</aside>
 				)}
