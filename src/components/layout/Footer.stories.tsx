@@ -1,9 +1,8 @@
 // src/components/Footer.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react";
-import { Footer } from "./Footer";
-
 // React-icons for social examples
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { Footer } from "./Footer";
 
 const meta: Meta<typeof Footer> = {
 	title: "Layout/Footer",

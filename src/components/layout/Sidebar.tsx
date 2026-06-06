@@ -117,9 +117,9 @@ function LinkItem({
 			</a>
 			{hasChildren && (!collapsible || isExpanded) && (
 				<div className="kui:ml-3 kui:border-l kui:border-border kui:flex kui:flex-col kui:gap-0.5">
-					{link.children!.map((child, ci) => (
+					{link.children?.map((child, ci) => (
 						<LinkItem
-							key={`${itemKey}:${ci}`}
+							key={child.href}
 							link={child}
 							depth={depth + 1}
 							itemKey={`${itemKey}:${ci}`}
@@ -164,7 +164,7 @@ export function Sidebar({
 		>
 			<div className="kui:flex-1 kui:overflow-y-auto kui:space-y-8">
 				{sections.map((section, si) => (
-					<div key={si}>
+					<div key={section.title ?? section.links[0]?.href}>
 						{section.title && (
 							<h3 className="kui:text-xs kui:font-medium kui:tracking-widest kui:text-muted-foreground kui:mb-2 kui:uppercase">
 								{section.title}
@@ -173,7 +173,7 @@ export function Sidebar({
 						<nav className="kui:flex kui:flex-col kui:gap-0.5">
 							{section.links.map((link, li) => (
 								<LinkItem
-									key={`${si}:${li}`}
+									key={link.href}
 									link={link}
 									depth={0}
 									itemKey={`${si}:${li}`}

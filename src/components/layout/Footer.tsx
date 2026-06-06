@@ -2,7 +2,7 @@
 
 "use client";
 
-import { type IconType } from "react-icons";
+import type { IconType } from "react-icons";
 import { FiExternalLink } from "react-icons/fi";
 
 interface LinkItem {
