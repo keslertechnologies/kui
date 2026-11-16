@@ -53,3 +53,14 @@ import "@keslers/kui/styles.css";
 ```
 
 The font is automatically included with zero extra setup.
+
+## KSF (Keslers Sans Font)
+
+KSF comes from the [`@keslers/ksf`](https://www.npmjs.com/package/@keslers/ksf) npm package (dev dependency).
+`src/fonts/KSF.css` is **generated**: `npm run build:font` (run automatically by `npm run build`)
+embeds the package's WOFF2 as base64, the same way D-DIN is shipped.
+
+To update the font: `npm install -D @keslers/ksf@latest && npm run build:font`.
+
+Use it with the `kui:font-ksf` utility (`--font-ksf: "KSF", "D-DIN", system-ui, sans-serif`).
+KSF is a capitals-only display face, so it's used for the header logo; body text stays on D-DIN.

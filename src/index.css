@@ -6,12 +6,16 @@
 /* Load D-DIN */
 @import "./fonts/D-DIN.css";
 
+/* Load KSF (Keslers Sans Font, from @keslers/ksf) */
+@import "./fonts/KSF.css";
+
 /* Optional: Custom dark variant if you ever need dark: utilities later (not required for dark-only) */
 /* @custom-variant dark (&:where(.dark, .dark *)); */
 
 /* Map shadcn variables to your dark palette using @theme inline */
 @theme inline {
 	--font-ddin: "D-DIN", system-ui, sans-serif;
+	--font-ksf: "KSF", "D-DIN", system-ui, sans-serif;
 
 	--text-xl: 1.25rem;
 	--text-xl--line-height: calc(1.75 / 1.25);

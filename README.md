@@ -4,6 +4,8 @@
 [![npm downloads](https://img.shields.io/npm/dm/@keslers/kui.svg)](https://www.npmjs.com/package/@keslers/kui)
 [![license](https://img.shields.io/npm/l/@keslers/kui)](https://www.npmjs.com/package/@keslers/kui)
 
+<img src="https://gitlab.com/keslers/kui/-/raw/main/kui.png" alt="KUI" width="200" />
+
 # @keslers/kui
 
 A hyper-opinionated React component library built with Tailwind v4 and shadcn/ui.

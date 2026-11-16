@@ -83,11 +83,11 @@ export function Header({
 						setOpen(false);
 					}}
 				>
-					<h1 className="kui:font-ddin kui:text-1xl kui:md:text-2xl kui:tracking-tight">
+					<h1 className="kui:font-ksf kui:text-1xl kui:md:text-2xl kui:tracking-tight">
 						{logo}
 					</h1>
 					{secondaryLogo && (
-						<span className="kui:font-ddin kui:text-1xl kui:md:text-2xl kui:tracking-tight kui:text-muted-foreground">
+						<span className="kui:font-ksf kui:text-1xl kui:md:text-2xl kui:tracking-tight kui:text-muted-foreground">
 							{secondaryLogo}
 						</span>
 					)}
