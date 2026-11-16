@@ -110,3 +110,25 @@ export const CustomNavigation: Story = {
 		},
 	},
 };
+
+export const AppControls: Story = {
+	args: {
+		logo: "KALENDAR",
+		logoSeparator: "|",
+		secondaryLogo: "April 2026",
+		fluid: true,
+		actions: (
+			<>
+				<button type="button">‹</button>
+				<button type="button">Today</button>
+				<button type="button">›</button>
+			</>
+		),
+	},
+	parameters: {
+		docs: {
+			description:
+				"App-style header: full width, separator between logos, and always-visible controls instead of nav links.",
+		},
+	},
+};

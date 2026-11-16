@@ -144,11 +144,11 @@
 	}
 }
 
-/* Then apply where wanted, e.g. headings */
-h1,
-h2 {
-	font-weight: bold;
-	/* optional: letter-spacing, oblique for more PS3 energy */
-	letter-spacing: 0.05em;
-	/* if variant exists */
+/* Default heading style. In a layer so an app's own classes (font-light, tracking-tight) win. */
+@layer base {
+	h1,
+	h2 {
+		font-weight: bold;
+		letter-spacing: 0.05em;
+	}
 }

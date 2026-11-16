@@ -121,3 +121,24 @@ export const Copyright: Story = {
 		},
 	},
 };
+
+export const Compact: Story = {
+	args: {
+		variant: "compact",
+		version: "1.4.1",
+		copyright,
+		children: (
+			<>
+				<span>click pencil in</span>
+				<span>drag sketch a block</span>
+				<span>⌘z undo</span>
+			</>
+		),
+	},
+	parameters: {
+		docs: {
+			description:
+				"One thin row for full-screen apps: app content on the left, version and copyright on the right.",
+		},
+	},
+};

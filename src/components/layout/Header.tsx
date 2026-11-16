@@ -3,7 +3,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type MouseEvent, type ReactNode, useState } from "react";
 import { Button } from "@/components/custom/button";
 import {
 	NavigationMenu,
@@ -18,15 +18,23 @@ import { cn } from "@/lib/utils";
 interface NavItem {
 	label: ReactNode;
 	href?: string;
-	onClick?: () => void;
+	onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 interface HeaderProps {
 	navItems?: NavItem[];
 	logoHref?: string;
-	onLogoClick?: () => void;
+	/** Receives the click event, so an app can preventDefault and stay on the page. */
+	onLogoClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 	logo: ReactNode;
 	secondaryLogo?: ReactNode;
+	/** Shown between logo and secondaryLogo, muted (e.g. "|"). */
+	logoSeparator?: ReactNode;
+	/** Always-visible controls at the right. Never collapsed into the mobile menu; wraps to its own row on narrow screens. */
+	actions?: ReactNode;
+	/** Span the full width instead of the centered container (for app-style screens). */
+	fluid?: boolean;
+	className?: string;
 }
 
 export function Header({
@@ -35,6 +43,10 @@ export function Header({
 	onLogoClick = () => {},
 	logo,
 	secondaryLogo,
+	logoSeparator,
+	actions,
+	fluid = false,
+	className,
 }: HeaderProps) {
 	const [open, setOpen] = useState(false);
 
@@ -70,22 +82,38 @@ export function Header({
 
 	return (
 		<header
-			className="kui:sticky kui:top-0 kui:z-60 kui:w-full kui:border-b kui:border-border/20 kui:bg-background/95 kui:backdrop-blur kui:supports-backdrop-filter:bg-background/60 kui:pointer-events-auto kui:uppercase"
+			className={cn(
+				"kui:sticky kui:top-0 kui:z-60 kui:w-full kui:border-b kui:border-border/20 kui:bg-background/95 kui:backdrop-blur kui:supports-backdrop-filter:bg-background/60 kui:pointer-events-auto",
+				className,
+			)}
 			style={{ pointerEvents: "auto" }}
 		>
-			<div className="kui:container kui:flex kui:h-16 kui:items-center kui:justify-between kui:px-4 kui:md:px-6">
+			<div
+				className={cn(
+					"kui:flex kui:min-h-16 kui:flex-wrap kui:items-center kui:justify-between kui:gap-x-4 kui:gap-y-2 kui:px-4 kui:py-2 kui:md:px-6",
+					fluid ? "kui:w-full" : "kui:container",
+				)}
+			>
 				{/* Logo / Brand */}
 				<a
 					href={logoHref}
-					className="kui:flex kui:items-center kui:gap-1 kui:cursor-pointer kui:group"
-					onClick={() => {
-						onLogoClick();
+					className="kui:flex kui:items-center kui:gap-1 kui:cursor-pointer kui:group kui:uppercase"
+					onClick={(e) => {
+						onLogoClick(e);
 						setOpen(false);
 					}}
 				>
-					<h1 className="kui:font-ksf kui:text-1xl kui:md:text-2xl kui:tracking-tight">
+					<h1 className="kui:font-ksf kui:font-bold kui:text-1xl kui:md:text-2xl kui:tracking-[0.05em]">
 						{logo}
 					</h1>
+					{logoSeparator && (
+						<span
+							aria-hidden="true"
+							className="kui:font-ksf kui:text-1xl kui:md:text-2xl kui:px-1 kui:text-muted-foreground/50"
+						>
+							{logoSeparator}
+						</span>
+					)}
 					{secondaryLogo && (
 						<span className="kui:font-ksf kui:text-1xl kui:md:text-2xl kui:tracking-tight kui:text-muted-foreground">
 							{secondaryLogo}
@@ -94,11 +122,21 @@ export function Header({
 				</a>
 
 				{/* Desktop Navigation */}
-				<div className="kui:hidden kui:md:flex kui:items-center kui:gap-6">
-					<NavLinks />
-				</div>
+				{navItems.length > 0 && (
+					<div className="kui:hidden kui:md:flex kui:items-center kui:gap-6 kui:uppercase">
+						<NavLinks />
+					</div>
+				)}
+
+				{/* App controls: always visible, right-aligned even when wrapped */}
+				{actions && (
+					<div className="kui:ml-auto kui:flex kui:items-center kui:gap-1">
+						{actions}
+					</div>
+				)}
 
 				{/* Mobile Menu Trigger + Sheet */}
+				{navItems.length > 0 && (
 				<Sheet open={open} onOpenChange={setOpen}>
 					<SheetTrigger asChild className="kui:md:hidden">
 						<Button variant="ghost" size="icon" aria-label="Toggle menu">
@@ -122,8 +160,8 @@ export function Header({
 											(typeof item.label === "string" ? item.label : index)
 										}
 										href={item.href}
-										onClick={() => {
-											if (item.onClick) item.onClick();
+										onClick={(e) => {
+											if (item.onClick) item.onClick(e);
 											setOpen(false);
 										}}
 										className="
@@ -148,6 +186,7 @@ export function Header({
 						</div>
 					</SheetContent>
 				</Sheet>
+				)}
 			</div>
 		</header>
 	);
