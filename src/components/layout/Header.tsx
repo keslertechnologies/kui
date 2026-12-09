@@ -97,7 +97,7 @@ export function Header({
 				{/* Logo / Brand */}
 				<a
 					href={logoHref}
-					className="kui:flex kui:items-center kui:gap-1 kui:cursor-pointer kui:group kui:uppercase"
+					className="kui:flex kui:items-center kui:gap-1 kui:cursor-pointer kui:group"
 					onClick={(e) => {
 						onLogoClick(e);
 						setOpen(false);

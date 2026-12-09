@@ -47,8 +47,8 @@ const logoHref = "/";
 
 export const Default: Story = {
 	args: {
-		logo: "KESLER",
-		secondaryLogo: "STUDIO",
+		logo: "Kesler",
+		secondaryLogo: "Studio",
 		navItems: allNavItems,
 		logoHref,
 		onLogoClick,
@@ -63,7 +63,7 @@ export const Default: Story = {
 
 export const Minimal: Story = {
 	args: {
-		logo: "KESLER",
+		logo: "Kesler",
 	},
 	parameters: {
 		docs: {
@@ -74,8 +74,8 @@ export const Minimal: Story = {
 
 export const Branding: Story = {
 	args: {
-		logo: "KESLER",
-		secondaryLogo: "STUDIO",
+		logo: "Kesler",
+		secondaryLogo: "Studio",
 		logoHref,
 		onLogoClick,
 	},
@@ -89,7 +89,7 @@ export const Branding: Story = {
 
 export const Navigation: Story = {
 	args: {
-		logo: "KESLER",
+		logo: "Kesler",
 		navItems: basicNavItems,
 	},
 	parameters: {
@@ -101,7 +101,7 @@ export const Navigation: Story = {
 
 export const CustomNavigation: Story = {
 	args: {
-		logo: "KESLER",
+		logo: "Kesler",
 		navItems: [componentNavItem],
 	},
 	parameters: {
@@ -113,7 +113,7 @@ export const CustomNavigation: Story = {
 
 export const AppControls: Story = {
 	args: {
-		logo: "KALENDAR",
+		logo: "Kalendar",
 		logoSeparator: "|",
 		secondaryLogo: "April 2026",
 		fluid: true,

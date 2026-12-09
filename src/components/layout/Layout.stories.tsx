@@ -59,7 +59,7 @@ export const Default: Story = {
 	args: {
 		header: (
 			<Header
-				logo={<span className="kui:font-bold">KESLER</span>}
+				logo={<span className="kui:font-bold">Kesler</span>}
 				navItems={navItems}
 				logoHref="/"
 			/>
@@ -102,7 +102,7 @@ export const WithSidebar: Story = {
 	args: {
 		header: (
 			<Header
-				logo={<span className="kui:font-bold">KESLER</span>}
+				logo={<span className="kui:font-bold">Kesler</span>}
 				navItems={navItems}
 				logoHref="/"
 			/>
