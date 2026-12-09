@@ -1,6 +1,6 @@
 {
 	"name": "@keslers/kui",
-	"version": "1.5.0",
+	"version": "1.5.1",
 	"private": false,
 	"description": "Keslers React Component Library",
 	"license": "ISC",
